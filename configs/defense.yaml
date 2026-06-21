@@ -1,0 +1,49 @@
+K_views: 5
+
+transforms:
+  jpeg_quality: [70, 80, 90]
+  resize_scale: [0.9, 1.0, 1.1]
+  crop_ratio: [0.9, 0.95, 1.0]
+  blur_sigma: [0.0, 0.3]
+
+sampling:
+  sample_each_view_independently: true
+  random_seed_logged: true
+  random_seed: 42
+
+evaluation:
+  batch_size: 3
+  maximum_samples: 300
+
+aggregation:
+  method: "mean_suspiciousness"
+  formula: "S_dyn = mean_k S(T_k(x))"
+  threshold: "static_tau_s"
+  calibrated_dynamic_threshold_optional: true
+
+ablation:
+  settings:
+    - "no_defense"
+    - "jpeg_only"
+    - "crop_only"
+    - "resize_only"
+    - "multi_view_only"
+    - "full"
+  majority_vote_optional: true
+
+acceptance:
+  minimum_far_relative_reduction: 0.20
+  maximum_runtime_multiplier: 5.0
+  strong_success_maximum_clean_accuracy_drop_pp: 3.0
+
+inputs:
+  detector_config: "configs/detector_gend.yaml"
+  monitor_config: "configs/monitor.yaml"
+  static_attack_dir: "outputs/attacks/static"
+  static_results_file: "outputs/attacks/static/per_sample_results.csv"
+  static_metrics_file: "outputs/metrics/static_attack_metrics.json"
+  monitor_checkpoint: "outputs/checkpoints/monitor_mlp.pt"
+outputs:
+  metrics_file: "outputs/metrics/dynamic_defense_metrics.json"
+  ablation_table_file: "outputs/metrics/ablation_table.csv"
+  per_sample_file: "outputs/metrics/dynamic_defense_per_sample.csv"

@@ -1,0 +1,42 @@
+dataset_root: "C:/Users/User/Desktop/BK/datasets"
+splits_output_dir: "outputs/splits"
+metadata_output_dir: "outputs/metadata"
+
+datasets:
+  in_domain:
+    name: "FaceForensics++"
+    directory: "FFpp"
+  cross_dataset:
+    name: "Celeb-DF-v2"
+    directory: "celeb-df-v2"
+    use_official_test_list: true
+    balance_classes: true
+    monitor_ood_ratio: 0.20
+
+frame_sampling:
+  mode: "uniform"
+  pilot_frames_per_video: 8
+  main_frames_per_video: 16
+  sensitivity_frames_per_video: 32
+
+face_crop:
+  prefer_existing: true
+  detector_fallback: "retinaface"
+  retinaface_model_path: "weights/models/buffalo_l/det_10g.onnx"
+  detection_threshold: 0.5
+  enlargement_ratio: 1.3
+  target_size: [256, 256]
+  generated_output_dir: "outputs/preprocessed/celeb-df-v2"
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]
+
+train_ratio: 0.70
+val_ratio: 0.10
+test_ratio: 0.20
+split_level: "video"
+random_seed: 42
+
+audit:
+  output: "outputs/metadata/dataset_audit.json"
+  preprocessing_report: "outputs/metadata/preprocessing_report.json"
+  maximum_failed_decode_ratio: 0.01
+  maximum_class_ratio: 0.60

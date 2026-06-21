@@ -1,0 +1,155 @@
+{
+  "config_hash": "e22ee7478f6b7dd0abc6922906f928d9f62b412b11e132ba8df3b757268fa522",
+  "script_name": "scripts/02_run_gend_detector.py",
+  "run_id": "gend-20260614T172141Z-8935826a",
+  "random_seed": 42,
+  "timestamp": "2026-06-14T17:34:57.736835+00:00",
+  "sample_count": 31936,
+  "thresholds": {
+    "tau_f": 0.5
+  },
+  "runtime_seconds": 795.8756631000142,
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "cudnn": 91002
+  },
+  "model": {
+    "name": "yermandy/GenD_CLIP_L_14",
+    "source_commit": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+    "loader": {
+      "import_path": "src.hf.modeling_gend.GenD",
+      "function": "GenD.from_pretrained",
+      "actual_code_path": "ref/GenD/src/hf/modeling_gend.py"
+    },
+    "preprocessing": {
+      "function": "model.feature_extractor.preprocess",
+      "actual_code_path": "ref/GenD/src/hf/modeling_gend.py",
+      "official_example_commit": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+      "manual_normalization_allowed": false
+    },
+    "batch_size": 8
+  },
+  "metrics": {
+    "train": {
+      "sample_count": 22368,
+      "class_count": {
+        "real": 11184,
+        "fake": 11184
+      },
+      "auc": 0.9720708413536812,
+      "accuracy": 0.9058029327610873,
+      "p_fake": {
+        "min": 0.0037908072117716074,
+        "max": 0.9988229870796204,
+        "mean": 0.5614525079727173,
+        "std": 0.40836814045906067,
+        "p05": 0.026639623567461967,
+        "p50": 0.6920621395111084,
+        "p95": 0.9922782182693481
+      },
+      "embedding_norm": {
+        "min": 0.9999998807907104,
+        "max": 1.0000001192092896,
+        "mean": 1.0,
+        "std": 3.6260118463360413e-08
+      },
+      "all_finite": {
+        "logits": true,
+        "p_fake": true,
+        "embeddings": true
+      },
+      "p_fake_in_unit_interval": true,
+      "runtime_seconds": 459.20212980001816,
+      "samples_per_second": 48.71057547085252,
+      "input_shape": [
+        null,
+        3,
+        224,
+        224
+      ],
+      "dtype": "torch.float32"
+    },
+    "val": {
+      "sample_count": 3200,
+      "class_count": {
+        "real": 1600,
+        "fake": 1600
+      },
+      "auc": 0.9525251953125,
+      "accuracy": 0.8890625,
+      "p_fake": {
+        "min": 0.005376830231398344,
+        "max": 0.9972405433654785,
+        "mean": 0.5414499044418335,
+        "std": 0.41562095284461975,
+        "p05": 0.02456900104880333,
+        "p50": 0.5954964756965637,
+        "p95": 0.9931149482727051
+      },
+      "embedding_norm": {
+        "min": 0.9999998807907104,
+        "max": 1.0000001192092896,
+        "mean": 1.0,
+        "std": 3.650024282819686e-08
+      },
+      "all_finite": {
+        "logits": true,
+        "p_fake": true,
+        "embeddings": true
+      },
+      "p_fake_in_unit_interval": true,
+      "runtime_seconds": 65.3231020999956,
+      "samples_per_second": 48.987263267159136,
+      "input_shape": [
+        null,
+        3,
+        224,
+        224
+      ],
+      "dtype": "torch.float32"
+    },
+    "test": {
+      "sample_count": 6368,
+      "class_count": {
+        "real": 3184,
+        "fake": 3184
+      },
+      "auc": 0.9673363874965278,
+      "accuracy": 0.905464824120603,
+      "p_fake": {
+        "min": 0.004795636050403118,
+        "max": 0.9987050294876099,
+        "mean": 0.5537768602371216,
+        "std": 0.41484755277633667,
+        "p05": 0.025069164112210274,
+        "p50": 0.6750946640968323,
+        "p95": 0.9931889772415161
+      },
+      "embedding_norm": {
+        "min": 0.9999998807907104,
+        "max": 1.0000001192092896,
+        "mean": 1.0,
+        "std": 3.630099598694869e-08
+      },
+      "all_finite": {
+        "logits": true,
+        "p_fake": true,
+        "embeddings": true
+      },
+      "p_fake_in_unit_interval": true,
+      "runtime_seconds": 133.06606039998587,
+      "samples_per_second": 47.855929459836,
+      "input_shape": [
+        null,
+        3,
+        224,
+        224
+      ],
+      "dtype": "torch.float32"
+    }
+  },
+  "status": "completed"
+}

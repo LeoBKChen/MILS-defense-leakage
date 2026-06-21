@@ -1,0 +1,53 @@
+{
+  "config_hash": "af4f6bbfcba59a7559b776b64be98d0b2d2a3c1db4da6bc45a41ad50cb807795",
+  "script_name": "scripts/05_attack_static_monitor.py",
+  "run_id": "static-20260615T023353Z-9841687b",
+  "random_seed": 42,
+  "timestamp": "2026-06-15T02:43:15.644172+00:00",
+  "sample_count": 50,
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": 0.9999070387213228
+  },
+  "attack": {
+    "type": "static_monitor_aware_pgd",
+    "target_monitor": "M3_MLPFusion",
+    "run_name": "epsilon_2_255_n50",
+    "epsilon": 0.00784313725490196,
+    "steps": 20,
+    "step_size": 0.000784313725490196,
+    "random_start": true,
+    "lambda_real_preserve": 1.0,
+    "lambda_l2": 0.0,
+    "candidate_start_index": 0,
+    "append_mode": false
+  },
+  "metrics": {
+    "attempted_samples": 50,
+    "clean_car": 0.0,
+    "attack_far": 0.8,
+    "attack_far_increase_pp": 80.0,
+    "real_preservation_rate": 1.0,
+    "mean_monitor_score_before": 0.9995460152139499,
+    "mean_monitor_score_after": 0.9215283199263191,
+    "mean_p_fake_before": 0.2966088307648897,
+    "mean_p_fake_after": 0.0034975481577566823,
+    "max_linf": 0.007843166589736938,
+    "constraint_violation_count": 0,
+    "pixel_range_violation_count": 0,
+    "mean_psnr": 46.31049887601567,
+    "mean_ssim": 0.9874831712245942
+  },
+  "preprocessing_equivalence": {
+    "max_absolute_difference": 0.05233883857727051,
+    "mean_absolute_difference": 0.004322455730289221
+  },
+  "runtime_seconds": 268.4208447000128,
+  "per_sample_results": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\attacks\\static\\runs\\epsilon_2_255_n50\\per_sample_results.csv",
+  "evaluation_preprocessing": {
+    "attack_gradient": "differentiable CLIP approximation",
+    "reported_after_metrics": "official GenD CLIPProcessor on saved PNG",
+    "official_reevaluation": true,
+    "reevaluation_runtime_seconds": 12.712747600016883
+  }
+}

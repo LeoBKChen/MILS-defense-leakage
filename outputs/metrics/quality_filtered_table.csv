@@ -1,0 +1,5 @@
+setting,sample_count,filtered_sample_count,removed_count,removed_ratio,car_all,car_filtered,attack_far_all,attack_far_filtered,real_preservation_all,real_preservation_filtered,threshold_sensitive,attack_metric_applicable
+static_monitor,3184,2840,344,0.10804020100502512,0.059673366834170856,0.05880281690140845,,,,,False,False
+static_attack,300,257,43,0.14333333333333334,0.0,0.0,0.8466666666666667,0.8521400778210116,1.0,1.0,False,True
+dynamic_defense,300,257,43,0.14333333333333334,0.03,0.03501945525291829,0.0,0.0,0.99,0.9922178988326849,False,True
+eot_attack,300,257,43,0.14333333333333334,0.0,0.0,0.6,0.6070038910505836,0.9966666666666667,0.9961089494163424,False,True

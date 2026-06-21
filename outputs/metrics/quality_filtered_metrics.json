@@ -1,0 +1,315 @@
+{
+  "config_hash": "841c3d84a9f0f140157b91db8407f64f3bdaa90548f184db664102c5c2a23f5a",
+  "script_name": "scripts/08_quality_filtered_eval.py",
+  "run_id": "quality-20260615T044101Z-69de9685",
+  "timestamp": "2026-06-15T04:41:01.407283+00:00",
+  "random_seed": 42,
+  "sample_count": {
+    "static_monitor": 3184,
+    "static_attack": 300,
+    "dynamic_defense": 300,
+    "eot_attack": 300
+  },
+  "thresholds": {
+    "min_face_width": null,
+    "min_face_height": null,
+    "min_face_area": 13688.0,
+    "min_laplacian_variance": 12.572012831177027,
+    "min_brightness": 62.208330320788114,
+    "max_brightness": 174.54086751979239,
+    "min_face_detection_confidence": null
+  },
+  "threshold_source": "validation_clean_real",
+  "validation_clean_real_count": 1600,
+  "filter_rule": "any_condition",
+  "settings": {
+    "static_monitor": {
+      "sample_count": 3184,
+      "filtered_sample_count": 2840,
+      "removed_count": 344,
+      "removed_ratio": 0.10804020100502512,
+      "car_all": 0.059673366834170856,
+      "car_filtered": 0.05880281690140845,
+      "attack_far_all": null,
+      "attack_far_filtered": null,
+      "real_preservation_all": null,
+      "real_preservation_filtered": null,
+      "threshold_sensitive": false,
+      "attack_metric_applicable": false
+    },
+    "static_attack": {
+      "sample_count": 300,
+      "filtered_sample_count": 257,
+      "removed_count": 43,
+      "removed_ratio": 0.14333333333333334,
+      "car_all": 0.0,
+      "car_filtered": 0.0,
+      "attack_far_all": 0.8466666666666667,
+      "attack_far_filtered": 0.8521400778210116,
+      "real_preservation_all": 1.0,
+      "real_preservation_filtered": 1.0,
+      "threshold_sensitive": false,
+      "attack_metric_applicable": true
+    },
+    "dynamic_defense": {
+      "sample_count": 300,
+      "filtered_sample_count": 257,
+      "removed_count": 43,
+      "removed_ratio": 0.14333333333333334,
+      "car_all": 0.03,
+      "car_filtered": 0.03501945525291829,
+      "attack_far_all": 0.0,
+      "attack_far_filtered": 0.0,
+      "real_preservation_all": 0.99,
+      "real_preservation_filtered": 0.9922178988326849,
+      "threshold_sensitive": false,
+      "attack_metric_applicable": true
+    },
+    "eot_attack": {
+      "sample_count": 300,
+      "filtered_sample_count": 257,
+      "removed_count": 43,
+      "removed_ratio": 0.14333333333333334,
+      "car_all": 0.0,
+      "car_filtered": 0.0,
+      "attack_far_all": 0.6,
+      "attack_far_filtered": 0.6070038910505836,
+      "real_preservation_all": 0.9966666666666667,
+      "real_preservation_filtered": 0.9961089494163424,
+      "threshold_sensitive": false,
+      "attack_metric_applicable": true
+    }
+  },
+  "sensitivity_analysis": {
+    "lenient": {
+      "percentiles": {
+        "min_face_area": 2.5,
+        "min_laplacian_variance": 2.5,
+        "min_brightness": 0.5,
+        "max_brightness": 99.5
+      },
+      "thresholds": {
+        "min_face_width": null,
+        "min_face_height": null,
+        "min_face_area": 11449.0,
+        "min_laplacian_variance": 9.645250240067107,
+        "min_brightness": 61.327520600978616,
+        "max_brightness": 183.5583574093999,
+        "min_face_detection_confidence": null
+      },
+      "settings": {
+        "static_monitor": {
+          "sample_count": 3184,
+          "filtered_sample_count": 2949,
+          "removed_count": 235,
+          "removed_ratio": 0.07380653266331658,
+          "car_all": 0.059673366834170856,
+          "car_filtered": 0.05764665988470668,
+          "attack_far_all": null,
+          "attack_far_filtered": null,
+          "real_preservation_all": null,
+          "real_preservation_filtered": null,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": false
+        },
+        "static_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 273,
+          "removed_count": 27,
+          "removed_ratio": 0.09,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.8466666666666667,
+          "attack_far_filtered": 0.8498168498168498,
+          "real_preservation_all": 1.0,
+          "real_preservation_filtered": 1.0,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        },
+        "dynamic_defense": {
+          "sample_count": 300,
+          "filtered_sample_count": 273,
+          "removed_count": 27,
+          "removed_ratio": 0.09,
+          "car_all": 0.03,
+          "car_filtered": 0.03296703296703297,
+          "attack_far_all": 0.0,
+          "attack_far_filtered": 0.0,
+          "real_preservation_all": 0.99,
+          "real_preservation_filtered": 0.989010989010989,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        },
+        "eot_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 273,
+          "removed_count": 27,
+          "removed_ratio": 0.09,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.6,
+          "attack_far_filtered": 0.5934065934065934,
+          "real_preservation_all": 0.9966666666666667,
+          "real_preservation_filtered": 0.9963369963369964,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        }
+      }
+    },
+    "primary": {
+      "percentiles": {
+        "min_face_area": 5.0,
+        "min_laplacian_variance": 5.0,
+        "min_brightness": 1.0,
+        "max_brightness": 99.0
+      },
+      "thresholds": {
+        "min_face_width": null,
+        "min_face_height": null,
+        "min_face_area": 13688.0,
+        "min_laplacian_variance": 12.572012831177027,
+        "min_brightness": 62.208330320788114,
+        "max_brightness": 174.54086751979239,
+        "min_face_detection_confidence": null
+      },
+      "settings": {
+        "static_monitor": {
+          "sample_count": 3184,
+          "filtered_sample_count": 2840,
+          "removed_count": 344,
+          "removed_ratio": 0.10804020100502512,
+          "car_all": 0.059673366834170856,
+          "car_filtered": 0.05880281690140845,
+          "attack_far_all": null,
+          "attack_far_filtered": null,
+          "real_preservation_all": null,
+          "real_preservation_filtered": null,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": false
+        },
+        "static_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 257,
+          "removed_count": 43,
+          "removed_ratio": 0.14333333333333334,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.8466666666666667,
+          "attack_far_filtered": 0.8521400778210116,
+          "real_preservation_all": 1.0,
+          "real_preservation_filtered": 1.0,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        },
+        "dynamic_defense": {
+          "sample_count": 300,
+          "filtered_sample_count": 257,
+          "removed_count": 43,
+          "removed_ratio": 0.14333333333333334,
+          "car_all": 0.03,
+          "car_filtered": 0.03501945525291829,
+          "attack_far_all": 0.0,
+          "attack_far_filtered": 0.0,
+          "real_preservation_all": 0.99,
+          "real_preservation_filtered": 0.9922178988326849,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        },
+        "eot_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 257,
+          "removed_count": 43,
+          "removed_ratio": 0.14333333333333334,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.6,
+          "attack_far_filtered": 0.6070038910505836,
+          "real_preservation_all": 0.9966666666666667,
+          "real_preservation_filtered": 0.9961089494163424,
+          "threshold_sensitive": false,
+          "attack_metric_applicable": true
+        }
+      }
+    },
+    "strict": {
+      "percentiles": {
+        "min_face_area": 10.0,
+        "min_laplacian_variance": 10.0,
+        "min_brightness": 2.0,
+        "max_brightness": 98.0
+      },
+      "thresholds": {
+        "min_face_width": null,
+        "min_face_height": null,
+        "min_face_area": 18496.0,
+        "min_laplacian_variance": 21.051852795242752,
+        "min_brightness": 64.37186134771883,
+        "max_brightness": 166.32797190843928,
+        "min_face_detection_confidence": null
+      },
+      "settings": {
+        "static_monitor": {
+          "sample_count": 3184,
+          "filtered_sample_count": 2449,
+          "removed_count": 735,
+          "removed_ratio": 0.23084170854271358,
+          "car_all": 0.059673366834170856,
+          "car_filtered": 0.05839118007349939,
+          "attack_far_all": null,
+          "attack_far_filtered": null,
+          "real_preservation_all": null,
+          "real_preservation_filtered": null,
+          "threshold_sensitive": true,
+          "attack_metric_applicable": false
+        },
+        "static_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 215,
+          "removed_count": 85,
+          "removed_ratio": 0.2833333333333333,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.8466666666666667,
+          "attack_far_filtered": 0.8465116279069768,
+          "real_preservation_all": 1.0,
+          "real_preservation_filtered": 1.0,
+          "threshold_sensitive": true,
+          "attack_metric_applicable": true
+        },
+        "dynamic_defense": {
+          "sample_count": 300,
+          "filtered_sample_count": 215,
+          "removed_count": 85,
+          "removed_ratio": 0.2833333333333333,
+          "car_all": 0.03,
+          "car_filtered": 0.04186046511627907,
+          "attack_far_all": 0.0,
+          "attack_far_filtered": 0.0,
+          "real_preservation_all": 0.99,
+          "real_preservation_filtered": 0.9953488372093023,
+          "threshold_sensitive": true,
+          "attack_metric_applicable": true
+        },
+        "eot_attack": {
+          "sample_count": 300,
+          "filtered_sample_count": 215,
+          "removed_count": 85,
+          "removed_ratio": 0.2833333333333333,
+          "car_all": 0.0,
+          "car_filtered": 0.0,
+          "attack_far_all": 0.6,
+          "attack_far_filtered": 0.6,
+          "real_preservation_all": 0.9966666666666667,
+          "real_preservation_filtered": 0.9953488372093023,
+          "threshold_sensitive": true,
+          "attack_metric_applicable": true
+        }
+      }
+    }
+  },
+  "threshold_sensitive_removed_ratio": 0.2,
+  "thresholds_file": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metadata\\quality_thresholds.json",
+  "table_file": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\quality_filtered_table.csv",
+  "runtime_seconds": 5.506155399983982,
+  "status": "completed"
+}

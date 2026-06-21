@@ -1,0 +1,39 @@
+model_name: "yermandy/GenD_CLIP_L_14"
+input_size: [224, 224]
+batch_size: 8
+device: "cuda"
+dtype: "float32"
+tau_f: 0.5
+
+model_source:
+  repo: "https://github.com/yermandy/GenD"
+  local_repo: "ref/GenD"
+  hf_model: "yermandy/GenD_CLIP_L_14"
+  verified_commit: "387a42266dd385fbe8f7626c5d3aa03eea3bfaab"
+
+loader:
+  import_path: "src.hf.modeling_gend.GenD"
+  function: "GenD.from_pretrained"
+  actual_code_path: "ref/GenD/src/hf/modeling_gend.py"
+
+preprocessing: &official_preprocessing
+  function: "model.feature_extractor.preprocess"
+  actual_code_path: "ref/GenD/src/hf/modeling_gend.py"
+  official_example_commit: "387a42266dd385fbe8f7626c5d3aa03eea3bfaab"
+  manual_normalization_allowed: false
+
+# Appendix A names this block `preprocess`; keep both keys synchronized.
+preprocess: *official_preprocessing
+
+save_embeddings: true
+save_logits: true
+save_probabilities: true
+normalize_embeddings: true
+offline_after_cache: true
+
+inputs:
+  splits_dir: "outputs/splits"
+outputs:
+  detector_outputs_dir: "outputs/detector_outputs"
+  metrics_file: "outputs/metrics/detector_metrics.json"
+  cross_dataset_metrics_file: "outputs/metrics/cross_dataset_metrics.json"

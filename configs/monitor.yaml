@@ -1,0 +1,99 @@
+feature_set: "V_MVP"
+K_views: 5
+multi_view:
+  batch_size: 16
+  views:
+    - name: "identity"
+    - name: "resize_restore"
+      scale: 0.9
+    - name: "center_crop_restore"
+      ratio: 0.95
+    - name: "gaussian_blur"
+      sigma: 0.3
+    - name: "brightness"
+      factor: 0.95
+feature_names:
+  - "p_fake"
+  - "logit_margin"
+  - "d_real"
+  - "d_fake"
+  - "d_margin"
+  - "mean_p_fake_K"
+  - "var_p_fake_K"
+  - "max_min_p_fake_K"
+  - "mean_d_margin_K"
+  - "var_d_margin_K"
+
+feature_directions:
+  logit_margin: "logit_fake - logit_real"
+  d_real: "1 - cosine(z, mu_real)"
+  d_fake: "1 - cosine(z, mu_fake)"
+  d_margin: "d_real - d_fake"
+
+centroids:
+  fit_split: "train"
+  clean_samples_only: true
+  normalize_after_averaging: true
+  allow_test_samples: false
+
+monitor_models:
+  - "logistic_regression"
+  - "mlp"
+
+logistic_regression:
+  class_weight: "balanced"
+  max_iter: 2000
+
+mlp:
+  input_dim: 10
+  hidden_dim: 128
+  activation: "relu"
+  output_dim: 2
+
+detector_threshold:
+  tau_f: 0.5
+
+threshold:
+  selection_split: "val_clean_real"
+  target_clean_alarm_rate: 0.05
+  selection_rule: "maximum_unreliable_recall_under_car"
+  fallback: "clean_real_score_percentile"
+  fallback_percentile: 95
+
+label_pool:
+  reliable: "correctly_classified_clean_ffpp"
+  suspicious_sources:
+    - "misclassified_ffpp"
+    - "same_split_corruptions"
+    - "bottom_10_percent_absolute_detector_margin"
+    - "non_overlapping_celebdf_v2"
+  source_priority:
+    - "misclassified_ffpp"
+    - "same_split_corruptions"
+    - "bottom_10_percent_absolute_detector_margin"
+    - "non_overlapping_celebdf_v2"
+  reliable_to_suspicious_ratio: 1.0
+  attacked_samples_allowed: false
+  low_margin_percentile: 10
+  corruption_instability_percentile: 75
+  cross_ood_train_ratio: 0.80
+
+training:
+  batch_size: 256
+  epochs: 60
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 10
+
+primary_attack_target: "M3_MLPFusion"
+random_seed: 42
+
+inputs:
+  detector_config: "configs/detector_gend.yaml"
+  detector_outputs_dir: "outputs/detector_outputs"
+outputs:
+  features_dir: "outputs/features"
+  checkpoints_dir: "outputs/checkpoints"
+  metrics_file: "outputs/metrics/monitor_metrics.json"
+  feature_metrics_file: "outputs/metrics/feature_extraction_metrics.json"
+  label_summary_file: "outputs/metadata/monitor_label_summary.json"

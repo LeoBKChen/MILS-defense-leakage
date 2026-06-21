@@ -1,0 +1,162 @@
+{
+  "config_hash": "9e45a70ef1778a9e7153622fd44f41cf85c8b7d57a995c79f7dc8d9759715489",
+  "script_name": "scripts/03_extract_monitor_features.py",
+  "run_id": "features-20260614T173830Z-53d5d00c",
+  "random_seed": 42,
+  "timestamp": "2026-06-14T18:32:58.429026+00:00",
+  "sample_count": 37632,
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": null
+  },
+  "metrics": {
+    "train": {
+      "sample_count": 22368,
+      "feature_shape": [
+        22368,
+        10
+      ],
+      "feature_names": [
+        "p_fake",
+        "logit_margin",
+        "d_real",
+        "d_fake",
+        "d_margin",
+        "mean_p_fake_K",
+        "var_p_fake_K",
+        "max_min_p_fake_K",
+        "mean_d_margin_K",
+        "var_d_margin_K"
+      ],
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "K_views": 5,
+      "completed_samples": 22368,
+      "completion_rate": 1.0,
+      "runtime_seconds": 1951.3214488000085,
+      "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\train_monitor_features.pt"
+    },
+    "val": {
+      "sample_count": 3200,
+      "feature_shape": [
+        3200,
+        10
+      ],
+      "feature_names": [
+        "p_fake",
+        "logit_margin",
+        "d_real",
+        "d_fake",
+        "d_margin",
+        "mean_p_fake_K",
+        "var_p_fake_K",
+        "max_min_p_fake_K",
+        "mean_d_margin_K",
+        "var_d_margin_K"
+      ],
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "K_views": 5,
+      "completed_samples": 3200,
+      "completion_rate": 1.0,
+      "runtime_seconds": 271.85170179998386,
+      "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\val_monitor_features.pt"
+    },
+    "test": {
+      "sample_count": 6368,
+      "feature_shape": [
+        6368,
+        10
+      ],
+      "feature_names": [
+        "p_fake",
+        "logit_margin",
+        "d_real",
+        "d_fake",
+        "d_margin",
+        "mean_p_fake_K",
+        "var_p_fake_K",
+        "max_min_p_fake_K",
+        "mean_d_margin_K",
+        "var_d_margin_K"
+      ],
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "K_views": 5,
+      "completed_samples": 6368,
+      "completion_rate": 1.0,
+      "runtime_seconds": 569.2823197999969,
+      "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\test_monitor_features.pt"
+    },
+    "cross_dataset_test": {
+      "sample_count": 4544,
+      "feature_shape": [
+        4544,
+        10
+      ],
+      "feature_names": [
+        "p_fake",
+        "logit_margin",
+        "d_real",
+        "d_fake",
+        "d_margin",
+        "mean_p_fake_K",
+        "var_p_fake_K",
+        "max_min_p_fake_K",
+        "mean_d_margin_K",
+        "var_d_margin_K"
+      ],
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "K_views": 5,
+      "completed_samples": 4544,
+      "completion_rate": 1.0,
+      "runtime_seconds": null,
+      "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\cross_dataset_monitor_features.pt"
+    },
+    "cross_dataset_monitor_ood": {
+      "sample_count": 1152,
+      "feature_shape": [
+        1152,
+        10
+      ],
+      "feature_names": [
+        "p_fake",
+        "logit_margin",
+        "d_real",
+        "d_fake",
+        "d_margin",
+        "mean_p_fake_K",
+        "var_p_fake_K",
+        "max_min_p_fake_K",
+        "mean_d_margin_K",
+        "var_d_margin_K"
+      ],
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "K_views": 5,
+      "completed_samples": 1152,
+      "completion_rate": 1.0,
+      "runtime_seconds": null,
+      "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\cross_dataset_ood_monitor_features.pt"
+    }
+  },
+  "centroids": {
+    "fit_split": "train",
+    "test_samples_used": false,
+    "mu_real_norm": 1.0,
+    "mu_fake_norm": 1.0,
+    "output": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\features\\centroids.pt"
+  },
+  "runtime_seconds": 3268.1413495999877,
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "cross_partition": {
+    "final_test_samples": 4544,
+    "monitor_ood_samples": 1152,
+    "overlap": 0
+  },
+  "status": "completed"
+}

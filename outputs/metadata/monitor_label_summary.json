@@ -1,0 +1,57 @@
+{
+  "config_hash": "b09d059379591d913381bc46b83c821d3ad602da469ee2add880abd34232b227",
+  "random_seed": 42,
+  "label_definition": {
+    "reliable": "correctly classified clean FF++ not selected by a suspicious-source rule",
+    "suspicious_sources_in_priority_order": [
+      "misclassified",
+      "same_split_corruption",
+      "low_margin",
+      "cross_dataset"
+    ],
+    "class_balance": "1:1",
+    "attacked_samples_allowed": false
+  },
+  "pools": {
+    "train": {
+      "count": 14468,
+      "source_count": {
+        "reliable": 7234,
+        "misclassified": 2107,
+        "same_split_corruption": 4061,
+        "low_margin": 138,
+        "cross_dataset": 928
+      }
+    },
+    "val": {
+      "count": 2306,
+      "source_count": {
+        "reliable": 1153,
+        "misclassified": 355,
+        "same_split_corruption": 557,
+        "low_margin": 17,
+        "cross_dataset": 224
+      }
+    },
+    "test": {
+      "count": 3624,
+      "source_count": {
+        "reliable": 1812,
+        "misclassified": 602,
+        "same_split_corruption": 1164,
+        "low_margin": 46
+      }
+    },
+    "cross_ood": {
+      "train_samples": 928,
+      "val_samples": 224,
+      "final_cross_test_overlap": 0
+    }
+  },
+  "leakage_checks": {
+    "cross_ood_final_test_sample_overlap": 0,
+    "cross_ood_final_test_video_overlap": 0,
+    "test_used_for_training": false,
+    "test_used_for_threshold_calibration": false
+  }
+}

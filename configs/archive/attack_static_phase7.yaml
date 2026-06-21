@@ -1,0 +1,52 @@
+attack_type: "static_monitor_aware_pgd"
+target_monitor: "M3_MLPFusion"
+epsilon: 0.01568627450980392
+steps: 20
+step_size: 0.001568627450980392
+random_start: true
+batch_size: 1
+
+lambda_real_preserve: 1.0
+lambda_l2: 0.0
+tau_f: 0.5
+
+sample_selection:
+  source: "clean_real"
+  require_base_real_oriented: true
+  require_monitor_no_alarm: true
+  minimum_attempted_samples: 300
+  attempted_samples: 300
+  selection_order: "highest_monitor_score_below_threshold"
+
+sweep:
+  epsilon:
+    - 0.00784313725490196
+    - 0.01568627450980392
+    - 0.03137254901960784
+  steps: [10, 20]
+  lambda_real_preserve: [0.5, 1.0, 2.0]
+  lambda_l2: [0.0, 0.01]
+
+eot_samples: 3
+eot:
+  differentiable_transforms:
+    - "random_crop"
+    - "resize"
+    - "mild_blur"
+    - "differentiable_color_jitter"
+  include_jpeg_in_main_objective: false
+  jpeg_bpda_extension: false
+
+constraints:
+  pixel_min: 0.0
+  pixel_max: 1.0
+  norm: "linf"
+
+inputs:
+  detector_config: "configs/detector_gend.yaml"
+  monitor_config: "configs/monitor.yaml"
+  monitor_checkpoint: "outputs/checkpoints/monitor_mlp.pt"
+outputs:
+  attack_dir: "outputs/attacks"
+  static_metrics_file: "outputs/metrics/static_attack_metrics.json"
+  eot_metrics_file: "outputs/metrics/eot_attack_metrics.json"

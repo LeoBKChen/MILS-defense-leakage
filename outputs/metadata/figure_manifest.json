@@ -1,0 +1,87 @@
+{
+  "script_name": "scripts/09_make_figures.py",
+  "timestamp": "2026-06-15T04:47:00.521492+00:00",
+  "random_seed": 42,
+  "sample_count": {
+    "figures": 8,
+    "embedding": 2000
+  },
+  "thresholds": {},
+  "metrics_root": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics",
+  "figures": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_01_system_overview.png",
+      "bytes": 68816,
+      "width": 1988,
+      "height": 618,
+      "pixel_std": 37.056427001953125,
+      "nonblank": true,
+      "sha256": "39e47dd5b4a2fc7dcb4680c43952f8516030bfc92caaed659a73584934a807f9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_02_embedding_umap.png",
+      "bytes": 108912,
+      "width": 1136,
+      "height": 981,
+      "pixel_std": 32.842979431152344,
+      "nonblank": true,
+      "sha256": "613df49f3e4a0ca97086c9e3aefbbe292f37dd885a6733291a4ef7280e7b0aa9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_03_monitor_comparison.png",
+      "bytes": 43764,
+      "width": 1543,
+      "height": 814,
+      "pixel_std": 80.49468231201172,
+      "nonblank": true,
+      "sha256": "a9dcced4c2850f7ce601aaa132854a92989e8679a181e9b263e2b4946daa7a0d"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_04_attack_examples.png",
+      "bytes": 1351598,
+      "width": 1845,
+      "height": 1595,
+      "pixel_std": 83.92313385009766,
+      "nonblank": true,
+      "sha256": "ebe58ed5fb1d6de6cab13244aa92f7de16dbaea3b141269ede713ffa87099c47"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_05_dynamic_defense_far.png",
+      "bytes": 49582,
+      "width": 1382,
+      "height": 876,
+      "pixel_std": 47.85807800292969,
+      "nonblank": true,
+      "sha256": "e0cdf597a88063e5df5d1095023ea74004a98280c4c398f87c108b1d20a13f29"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_06_static_vs_eot.png",
+      "bytes": 35517,
+      "width": 1173,
+      "height": 808,
+      "pixel_std": 66.4384765625,
+      "nonblank": true,
+      "sha256": "ec7f815450f1ea87d5196b43cce05f9a2b909e612815c46d4d356fe4df08c460"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_07_quality_filtered.png",
+      "bytes": 51062,
+      "width": 1243,
+      "height": 865,
+      "pixel_std": 67.47122192382812,
+      "nonblank": true,
+      "sha256": "0d3f96f86e5a5f8959f708635b77b4ba691bffeb68691ada2ff52e6d3d0bf11e"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\figures\\figure_08_monitor_score_distribution.png",
+      "bytes": 39519,
+      "width": 1305,
+      "height": 842,
+      "pixel_std": 36.705833435058594,
+      "nonblank": true,
+      "sha256": "540a113f9792a13401a031bd12558c93127121402ebe0fd0c89df47da41fb7e6"
+    }
+  ],
+  "result_tables": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\reports\\result_tables.md",
+  "runtime_seconds": 18.295748699980322
+}

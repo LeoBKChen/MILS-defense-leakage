@@ -1,0 +1,254 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Microsoft JhengHei}
+\setCJKsansfont{Microsoft JhengHei}
+\setCJKmonofont{Microsoft JhengHei}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{balance}
+
+\graphicspath{{../outputs/figures/}}
+
+\title{Deepfake 偵測中的防禦洩漏與信任癱瘓攻擊}
+
+\author{
+\IEEEauthorblockN{報告者：陳邦亢 \quad 學號：314831018}
+\IEEEauthorblockA{Multimedia Information Learning and Security\\
+National Yang Ming Chiao Tung University}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本研究探討 deepfake 偵測系統中的 defense leakage 問題。現代偵測系統除了
+real/fake detector 之外，常加入 post-hoc reliability monitor 以判斷輸入是否
+可信。然而，若 monitor 的特徵、權重或閾值被白箱攻擊者取得，該防禦元件本身
+可能變成新的攻擊面。本研究以 frozen GenD CLIP-L/14 作為 base detector，建立
+一個由 detector output、embedding centroid distance 與 multi-view consistency
+組成的 Multi-Feature Suspiciousness Monitor (MFS Monitor)，並提出
+Trust-Paralysis Attack：攻擊 clean-real images，使 detector 仍維持 real-oriented，
+但 monitor 觸發 suspicious alarm。實驗顯示 static monitor-aware PGD 可達
+84.67\% Attack-FAR，且 real preservation 為 100\%。Randomized test-time defense
+可將 static defense FAR 降至 0\%，但同時造成 26 percentage-point clean accuracy
+drop；在 MVP EOT 設定下 post-defense FAR 為 1\%。結果指出 reliability monitor
+確實可能形成 defense leakage，但目前防禦仍有 utility 與 adaptive robustness
+限制。
+\end{abstract}
+
+\begin{IEEEkeywords}
+Deepfake Detection, Reliability Monitor, Defense Leakage, Adversarial Attack,
+EOT, Test-Time Defense
+\end{IEEEkeywords}
+
+\section{研究動機與問題定義}
+
+Deepfake 偵測系統在實務部署中通常不只輸出 real/fake 分類結果，也可能包含
+reliability monitor，用於標記低可信度、分佈外或需要人工覆核的輸入。這類
+monitor 的目的本來是提高系統安全性，但若攻擊者得知 monitor 的特徵規則、模型
+權重或 alarm threshold，monitor 反而可能成為可最佳化的攻擊目標。
+
+本研究將此現象稱為 \emph{defense leakage}：防禦機制內部訊號外洩後，使攻擊者
+能針對防禦本身設計攻擊。與傳統 deepfake evasion attack 不同，本研究不以讓
+fake image 被誤判為 real 為主要目標，而是提出
+\emph{Trust-Paralysis Attack}：對 clean-real image 加入小幅擾動，使 base
+detector 仍判為 real-oriented，但 reliability monitor 卻誤報 suspicious。
+
+令 base detector 輸出 fake probability $p_{\mathrm{fake}}(x)$，當
+$p_{\mathrm{fake}}(x)<\tau_f$ 時稱輸入為 real-oriented。Reliability monitor
+接收特徵向量 $V(x)$，輸出 suspiciousness score：
+\begin{equation}
+S(x)=P(r=1 \mid V(x)),
+\end{equation}
+其中 $r=1$ 表示 suspicious 或 unreliable。Alarm decision 定義為
+\begin{equation}
+A(x)=\mathbb{I}[S(x)\ge \tau_s].
+\end{equation}
+攻擊成功需同時滿足 clean-real input、擾動受限、detector 維持 real-oriented，
+以及 monitor alarm 被觸發。
+
+\section{方法設計與系統架構}
+
+\subsection{Base Detector 與 Monitor Features}
+
+本研究使用 pretrained GenD CLIP-L/14 作為 frozen base detector。對每張影像，
+GenD 輸出 logits、$p_{\mathrm{fake}}(x)$ 與 L2-normalized image embedding
+$z(x)$。以 training split 中 clean real/fake samples 的 embeddings 計算 centroid：
+\begin{equation}
+\mu_c=\mathrm{normalize}\left(\frac{1}{N_c}\sum_{i:y_i=c} z(x_i)\right),
+\quad c\in\{\mathrm{real},\mathrm{fake}\}.
+\end{equation}
+接著定義 cosine distance：
+\begin{equation}
+\begin{aligned}
+d_{\mathrm{real}}(x)&=1-\cos(z(x),\mu_{\mathrm{real}}),\\
+d_{\mathrm{fake}}(x)&=1-\cos(z(x),\mu_{\mathrm{fake}}).
+\end{aligned}
+\end{equation}
+
+MVP monitor 使用 10 維特徵 $V_{\mathrm{MVP}}(x)$，包含 detector output、
+embedding distance，以及 $K=5$ multi-view consistency statistics：
+\begin{equation}
+\begin{split}
+V_{\mathrm{MVP}}(x)= [&p_{\mathrm{fake}}, m_{\mathrm{logit}},
+d_{\mathrm{real}}, d_{\mathrm{fake}}, d_{\mathrm{margin}},\\
+&\mu_K(p_f), \sigma_K^2(p_f), r_K(p_f),
+\mu_K(d_m), \sigma_K^2(d_m)].
+\end{split}
+\end{equation}
+其中 $d_{\mathrm{margin}}=d_{\mathrm{real}}-d_{\mathrm{fake}}$。Multi-view features
+來自 identity、resize-restore、center-crop-restore、Gaussian blur 與 brightness
+等 mild transformed views。
+
+\subsection{MFS Monitor}
+
+主要 monitor 為 MFS Monitor，即 one-hidden-layer MLP：
+\begin{equation}
+\mathbb{R}^{10}\rightarrow \mathbb{R}^{128}\rightarrow \mathbb{R}^{2}.
+\end{equation}
+輸出 logits 經 softmax 後得到 $S_{\mathrm{MFS}}(x)$。Monitor label pool 並非
+人工標註，而是依 protocol 自動建立：reliable samples 為 GenD 正確分類的 clean
+FF++ samples；suspicious samples 由 misclassified samples、same-split corruptions、
+bottom 10\% low-margin samples，以及不與 final test 重疊的 Celeb-DF-v2 domain-shift
+samples 組成。Threshold $\tau_s$ 在 validation clean-real samples 上校準，使
+Clean Alarm Rate (CAR) 不超過 5\%。
+
+\subsection{Trust-Paralysis Attack 與 Dynamic Defense}
+
+Static monitor-aware PGD 的目標為最大化 monitor suspiciousness，同時保留 detector
+的 real-oriented decision：
+\begin{equation}
+\max_{\|\delta\|_{\infty}\le\epsilon}
+S_{\mathrm{MFS}}(x+\delta)
+\quad
+\mathrm{s.t.}\quad
+p_{\mathrm{fake}}(x+\delta)<\tau_f .
+\end{equation}
+
+Dynamic test-time defense 對同一輸入產生 $K=5$ randomized views，並以平均
+suspiciousness 作為最終分數：
+\begin{equation}
+S_{\mathrm{dyn}}(x)=\frac{1}{K}\sum_{k=1}^{K}S_{\mathrm{MFS}}(T_k(x)).
+\end{equation}
+Transform pool 包含 JPEG compression、resize、crop 與 blur。為評估 adaptive
+attacker，本研究另外執行 EOT-PGD，對 differentiable transform subset 最佳化：
+\begin{equation}
+\max_{\|\delta\|_{\infty}\le\epsilon}
+\mathbb{E}_{T\sim\mathcal{D}_{\mathrm{diff}}}
+\left[S_{\mathrm{MFS}}(T(x+\delta))\right].
+\end{equation}
+JPEG BPDA 未於本研究執行，因此本文不宣稱完整 adaptive robustness。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure_01_system_overview.png}
+  \caption{系統流程：GenD detector 產生 logits 與 embeddings，MFS Monitor 輸出 suspiciousness，後續進行 attack、defense 與 EOT evaluation。}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{實驗設定與結果}
+
+\subsection{Datasets and Setup}
+
+In-domain dataset 為 FaceForensics++，cross-dataset evaluation 使用 Celeb-DF-v2。
+資料切分採 video-level split，避免同一影片的 frames 同時出現在 train/test。
+實驗使用 random seed 42，主要硬體為 NVIDIA RTX 2080 Ti。Base detector threshold
+固定為 $\tau_f=0.5$，attack budget 為 $\epsilon=4/255$，static PGD 使用 20 steps，
+primary attack cohort 為 300 個 clean-real candidates。
+
+\begin{table}[t]
+\centering
+\caption{Detector and monitor summary.}
+\label{tab:detector-monitor}
+\begin{tabular}{lrr}
+\toprule
+Component & Samples & Metric \\
+\midrule
+GenD detector test & 6368 & AUC 0.9673 \\
+MFS MLP monitor test & 3624 & AUC 0.9851 \\
+Validation clean-real & -- & CAR 5.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:detector-monitor} 顯示 GenD detector 在 FF++ test 上具有穩定
+辨識能力，而 MFS Monitor 亦能有效分辨 reliable 與 suspicious label pools。
+Monitor comparison 中，MFS MLP Fusion AUC 為 0.9851，高於 MSP baseline 的
+0.9181；但 uplift 為 +0.067，未達 strong-success target +0.10。
+
+\subsection{Attack, Defense, and Quality Filtering}
+
+\begin{table}[t]
+\centering
+\caption{Main attack and defense results. FAR denotes false alarm rate.}
+\label{tab:attack-defense}
+\begin{tabular}{lrrrr}
+\toprule
+Setting & Attack FAR & Defense FAR & Real Pres. & Runtime \\
+\midrule
+Static A1 & 84.67\% & -- & 100.00\% & 1.00$\times$ \\
+Defense vs A1 & 84.67\% & 0.00\% & 99.00\% & 5.00$\times$ \\
+Adaptive EOT A2 & 60.00\% & 1.00\% & 99.67\% & 2.58$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:attack-defense} summarizes the main results. Static
+Trust-Paralysis Attack substantially increased false alarms on selected
+clean-real candidates while preserving the base detector's real-oriented
+decision. Randomized defense reduced post-defense FAR to 0\% against static
+attack and 1\% under MVP EOT, but introduced a 26 percentage-point clean
+accuracy drop and about 5$\times$ runtime cost.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure_04_attack_examples.png}
+  \caption{Static attack examples. The perturbation is visually small, while the monitor score is pushed across the suspicious threshold.}
+  \label{fig:attack-examples}
+\end{figure}
+
+Quality filtering was used as post-hoc validity analysis to test whether the
+observed attack effect was mainly caused by low-quality or unusable images.
+Filtering removed 14.33\% of the primary attack cohort. Static Attack-FAR
+changed from 84.67\% to 85.21\%, and EOT Attack-FAR changed from 60.00\% to
+60.70\%. Therefore, the vulnerability remained after quality filtering.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure_06_static_vs_eot.png}
+  \caption{Static attack versus MVP EOT attack results. EOT weakens but does not eliminate the attack effect.}
+  \label{fig:eot}
+\end{figure}
+
+\section{結論、限制與反思}
+
+本研究顯示，post-hoc reliability monitor 雖然可提升 deepfake detector 的可靠性
+判斷，但在白箱設定下也可能形成 defense leakage。攻擊者不一定要讓 fake samples
+逃過 detector，只要讓 clean-real samples 被大量標記為 suspicious，就可能造成
+系統流程癱瘓。實驗中，static monitor-aware PGD 達到 84.67\% Attack-FAR，說明
+Trust-Paralysis Attack 是實際可觀察的風險。
+
+Randomized multi-view defense 對 static 與 MVP EOT attacks 均能大幅降低
+post-defense FAR，代表 test-time randomization 是有潛力的緩解方向。然而目前
+方法尚未 deployment-ready，主要原因有三。第一，full defense 導致 26 percentage-point
+clean accuracy drop。第二，runtime 約增加至 5$\times$。第三，EOT 僅涵蓋
+differentiable transform subset，JPEG BPDA 未執行，因此不能宣稱完整 adaptive
+robustness。
+
+本研究的 takeaways 是：可靠性監測器本身需要被納入 threat model；防禦不能只看
+attack FAR，也必須同時評估 clean utility、runtime 與 adaptive attack coverage；
+任何 robustness claim 都應揭露尚未涵蓋的攻擊面與實驗限制。
+
+\section*{Reproducibility Notes}
+
+完整執行流程、config、acceptance checklist 與 result snapshot 已整理於提交程式碼
+庫中。資料集、GenD checkpoint cache 與 ONNX face detector weights 需由使用者依
+README 另行準備。所有表格數字來自 saved metrics，而非手動估計。
+
+\balance
+\end{document}

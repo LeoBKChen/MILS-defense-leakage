@@ -1,0 +1,179 @@
+{
+  "config_hash": "928addd71ec36e551ece59e5279ca5f54e3b2120e55f551ab41be4af3d7565ce",
+  "script_name": "scripts/06_eval_dynamic_defense.py",
+  "run_id": "defense-20260615T024412Z-6d8e332c",
+  "timestamp": "2026-06-15T02:44:12.875477+00:00",
+  "random_seed": 42,
+  "sampling_seed": 42,
+  "sample_count": 5,
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": 0.9999070387213228,
+    "dynamic_threshold_source": "static_tau_s"
+  },
+  "aggregation": {
+    "method": "mean_suspiciousness",
+    "formula": "S_dyn = mean_k S(T_k(x))",
+    "threshold": "static_tau_s",
+    "calibrated_dynamic_threshold_optional": true,
+    "K_views": 5
+  },
+  "transform_distribution": {
+    "jpeg_quality": [
+      70,
+      80,
+      90
+    ],
+    "resize_scale": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "crop_ratio": [
+      0.9,
+      0.95,
+      1.0
+    ],
+    "blur_sigma": [
+      0.0,
+      0.3
+    ]
+  },
+  "transform_order": [
+    "resize",
+    "crop",
+    "blur",
+    "jpeg"
+  ],
+  "settings": {
+    "no_defense": {
+      "outer_view_count": 1,
+      "clean_car": 0.0,
+      "attack_far": 0.8,
+      "clean_real_accuracy": 1.0,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.8,
+      "mean_clean_score": 0.9998932911095748,
+      "mean_attack_score": 0.8796423792168518,
+      "mean_clean_p_fake": 0.3454541862010956,
+      "mean_attack_p_fake": 0.0008387042034883052,
+      "runtime_seconds": 1.2957757000112906,
+      "clean_runtime_seconds": 0.7519380000012461,
+      "attack_runtime_seconds": 0.5438377000100445,
+      "far_relative_reduction": 0.0,
+      "clean_accuracy_drop_pp": 0.0,
+      "runtime_multiplier": 1.0
+    },
+    "jpeg_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.2,
+      "attack_far": 0.0,
+      "clean_real_accuracy": 0.4,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.2,
+      "attack_majority_alarm_rate": 0.2,
+      "mean_clean_score": 0.897989150439207,
+      "mean_attack_score": 0.7377648460055635,
+      "mean_clean_p_fake": 0.5655025804042816,
+      "mean_attack_p_fake": 0.030903341500088572,
+      "runtime_seconds": 5.452129300014349,
+      "clean_runtime_seconds": 2.710321400023531,
+      "attack_runtime_seconds": 2.7418078999908175,
+      "far_relative_reduction": 1.0,
+      "clean_accuracy_drop_pp": 60.0,
+      "runtime_multiplier": 4.207618108571446
+    },
+    "crop_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.0,
+      "attack_far": 0.0,
+      "clean_real_accuracy": 0.8,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.2,
+      "mean_clean_score": 0.8787389731688832,
+      "mean_attack_score": 0.6317680292674439,
+      "mean_clean_p_fake": 0.36798020690679545,
+      "mean_attack_p_fake": 0.04200944563141092,
+      "runtime_seconds": 5.463214600022184,
+      "clean_runtime_seconds": 2.714263800007757,
+      "attack_runtime_seconds": 2.748950800014427,
+      "far_relative_reduction": 1.0,
+      "clean_accuracy_drop_pp": 19.999999999999996,
+      "runtime_multiplier": 4.216173061413778
+    },
+    "resize_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.0,
+      "attack_far": 0.6,
+      "clean_real_accuracy": 1.0,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.8,
+      "mean_clean_score": 0.9148879732411102,
+      "mean_attack_score": 0.8753515803413008,
+      "mean_clean_p_fake": 0.29906442046165466,
+      "mean_attack_p_fake": 0.0010760280047543349,
+      "runtime_seconds": 5.503279700002167,
+      "clean_runtime_seconds": 2.738495600002352,
+      "attack_runtime_seconds": 2.7647840999998152,
+      "far_relative_reduction": 0.25000000000000006,
+      "clean_accuracy_drop_pp": 0.0,
+      "runtime_multiplier": 4.247092841727326
+    },
+    "multi_view_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.0,
+      "attack_far": 0.0,
+      "clean_real_accuracy": 1.0,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.2,
+      "mean_clean_score": 0.7213540219373452,
+      "mean_attack_score": 0.6062330110227455,
+      "mean_clean_p_fake": 0.28374605685472487,
+      "mean_attack_p_fake": 0.04636547754635102,
+      "runtime_seconds": 5.5802071999933105,
+      "clean_runtime_seconds": 2.774814400007017,
+      "attack_runtime_seconds": 2.8053927999862935,
+      "far_relative_reduction": 1.0,
+      "clean_accuracy_drop_pp": 0.0,
+      "runtime_multiplier": 4.30646075547233
+    },
+    "full": {
+      "outer_view_count": 5,
+      "clean_car": 0.0,
+      "attack_far": 0.0,
+      "clean_real_accuracy": 0.4,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.0,
+      "mean_clean_score": 0.8575623823210062,
+      "mean_attack_score": 0.5621158637808676,
+      "mean_clean_p_fake": 0.5086901697516442,
+      "mean_attack_p_fake": 0.11286978639662266,
+      "runtime_seconds": 5.644202800001949,
+      "clean_runtime_seconds": 2.807717900024727,
+      "attack_runtime_seconds": 2.836484899977222,
+      "far_relative_reduction": 1.0,
+      "clean_accuracy_drop_pp": 60.0,
+      "runtime_multiplier": 4.355848624073417
+    }
+  },
+  "source_static_attack": {
+    "metrics_file": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\static_attack_metrics.json",
+    "attack_far_float_before_png_save": 0.8466666666666667,
+    "real_preservation_float_before_png_save": 1.0
+  },
+  "acceptance": {
+    "minimum_far_relative_reduction": 0.2,
+    "maximum_runtime_multiplier": 5.0,
+    "far_relative_reduction_pass": true,
+    "runtime_multiplier_pass": true,
+    "clean_accuracy_drop_reported": true,
+    "strong_success_clean_accuracy_drop_pass": false
+  },
+  "ablation_table": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\ablation_table.csv",
+  "per_sample_results": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\dynamic_defense_per_sample.csv"
+}

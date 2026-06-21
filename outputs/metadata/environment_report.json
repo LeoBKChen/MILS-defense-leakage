@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-06-14T16:33:20.813715+00:00",
+  "python": {
+    "version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\User\\miniconda3\\envs\\defense-leakage\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "expected_major_minor": "3.12",
+    "matches": true
+  },
+  "gend_reference": {
+    "root": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\ref\\GenD",
+    "commit": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+    "import": {
+      "available": true,
+      "source": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\ref\\GenD\\src\\hf\\modeling_gend.py"
+    }
+  },
+  "dependencies": {
+    "torch": {
+      "available": true,
+      "version": "2.8.0+cu126"
+    },
+    "torchvision": {
+      "available": true,
+      "version": "0.23.0+cu126"
+    },
+    "transformers": {
+      "available": true,
+      "version": "4.56.2"
+    },
+    "opencv": {
+      "available": true,
+      "version": "4.12.0"
+    },
+    "onnxruntime": {
+      "available": true,
+      "version": "1.21.0"
+    },
+    "pandas": {
+      "available": true,
+      "version": "2.3.3"
+    },
+    "pyyaml": {
+      "available": true,
+      "version": "6.0.3"
+    },
+    "scikit_learn": {
+      "available": true,
+      "version": "1.6.1"
+    },
+    "pillow": {
+      "available": true,
+      "version": "11.3.0"
+    },
+    "scikit_image": {
+      "available": true,
+      "version": "0.25.2"
+    },
+    "lpips": {
+      "available": true,
+      "version": "unknown"
+    },
+    "umap": {
+      "available": true,
+      "version": "0.5.12"
+    }
+  },
+  "version_checks": {
+    "torch": {
+      "expected": "2.8.0",
+      "actual": "2.8.0+cu126",
+      "matches": true
+    },
+    "torchvision": {
+      "expected": "0.23.0",
+      "actual": "0.23.0+cu126",
+      "matches": true
+    },
+    "transformers": {
+      "expected": "4.56.2",
+      "actual": "4.56.2",
+      "matches": true
+    }
+  },
+  "torch": {
+    "cuda_available": true,
+    "torch_cuda_version": "12.6",
+    "cudnn_version": 91002,
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "capability": [
+          7,
+          5
+        ],
+        "total_memory_bytes": 11810832384
+      }
+    ]
+  },
+  "model_smoke_test": {
+    "status": "pass",
+    "model_id": "yermandy/GenD_CLIP_L_14",
+    "image": "C:\\Users\\User\\Desktop\\BK\\datasets\\FFpp\\FFpp_Faces\\manipulated_sequences\\Deepfakes\\c23\\videos\\000_003\\frame_000001.jpg",
+    "device": "cuda",
+    "input_shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "feature_shape": [
+      1,
+      1024
+    ],
+    "logits_shape": [
+      1,
+      2
+    ],
+    "logits": [
+      [
+        -1.6789097785949707,
+        1.6803922653198242
+      ]
+    ],
+    "probabilities": [
+      [
+        0.033591873943805695,
+        0.9664081335067749
+      ]
+    ],
+    "normalized_embedding_norm": [
+      1.0
+    ]
+  },
+  "offline_mode": true,
+  "status": "pass"
+}

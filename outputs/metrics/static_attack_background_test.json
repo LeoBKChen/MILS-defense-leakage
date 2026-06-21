@@ -1,0 +1,45 @@
+{
+  "config_hash": "af4f6bbfcba59a7559b776b64be98d0b2d2a3c1db4da6bc45a41ad50cb807795",
+  "script_name": "scripts/05_attack_static_monitor.py",
+  "run_id": "static-20260615T015652Z-a6d6976a",
+  "random_seed": 42,
+  "timestamp": "2026-06-15T01:56:52.767741+00:00",
+  "sample_count": 1,
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": 0.9999070387213228
+  },
+  "attack": {
+    "type": "static_monitor_aware_pgd",
+    "target_monitor": "M3_MLPFusion",
+    "run_name": "background_test",
+    "epsilon": 0.01568627450980392,
+    "steps": 20,
+    "step_size": 0.001568627450980392,
+    "random_start": true,
+    "lambda_real_preserve": 1.0,
+    "lambda_l2": 0.0
+  },
+  "metrics": {
+    "attempted_samples": 1,
+    "clean_car": 0.0,
+    "attack_far": 1.0,
+    "attack_far_increase_pp": 100.0,
+    "real_preservation_rate": 1.0,
+    "mean_monitor_score_before": 0.9999061355803651,
+    "mean_monitor_score_after": 0.9999999999981704,
+    "mean_p_fake_before": 0.18832512199878693,
+    "mean_p_fake_after": 0.0003728099982254207,
+    "max_linf": 0.01568630337715149,
+    "constraint_violation_count": 0,
+    "pixel_range_violation_count": 0,
+    "mean_psnr": 40.41829801787887,
+    "mean_ssim": 0.962324321269989
+  },
+  "preprocessing_equivalence": {
+    "max_absolute_difference": 0.05233883857727051,
+    "mean_absolute_difference": 0.004322455730289221
+  },
+  "runtime_seconds": 7.800422200001776,
+  "per_sample_results": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\attacks\\static\\runs\\background_test\\per_sample_results.csv"
+}

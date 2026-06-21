@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local experiment caches and heavy intermediate artifacts.
+outputs/cache/
+outputs/attacks/
+outputs/checkpoints/
+outputs/detector_outputs/
+outputs/features/
+outputs/preprocessed/
+
+# Local tooling.
+wandb/
+runs/
+logs/
+
+# External large model files should be downloaded or placed manually.
+weights/**/*.onnx
+*.ckpt
+*.pth
+
+# Keep lightweight reproducibility evidence in version control:
+# outputs/figures, outputs/metrics, outputs/metadata, and outputs/splits.

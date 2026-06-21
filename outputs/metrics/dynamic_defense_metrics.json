@@ -1,0 +1,198 @@
+{
+  "config_hash": "928addd71ec36e551ece59e5279ca5f54e3b2120e55f551ab41be4af3d7565ce",
+  "script_name": "scripts/06_eval_dynamic_defense.py",
+  "run_id": "defense-20260615T031728Z-01c823db",
+  "timestamp": "2026-06-15T03:17:28.669069+00:00",
+  "random_seed": 42,
+  "sampling_seed": 42,
+  "sample_count": 300,
+  "chunk": {
+    "start_index": 250,
+    "current_sample_count": 50,
+    "append_mode": true
+  },
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": 0.9999070387213228,
+    "dynamic_threshold_source": "static_tau_s"
+  },
+  "aggregation": {
+    "method": "mean_suspiciousness",
+    "formula": "S_dyn = mean_k S(T_k(x))",
+    "threshold": "static_tau_s",
+    "calibrated_dynamic_threshold_optional": true,
+    "K_views": 5
+  },
+  "transform_distribution": {
+    "jpeg_quality": [
+      70,
+      80,
+      90
+    ],
+    "resize_scale": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "crop_ratio": [
+      0.9,
+      0.95,
+      1.0
+    ],
+    "blur_sigma": [
+      0.0,
+      0.3
+    ]
+  },
+  "transform_order": [
+    "resize",
+    "crop",
+    "blur",
+    "jpeg"
+  ],
+  "settings": {
+    "no_defense": {
+      "outer_view_count": 1,
+      "clean_car": 0.0,
+      "attack_far": 0.8466666666666667,
+      "clean_real_accuracy": 1.0,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.0,
+      "attack_majority_alarm_rate": 0.8466666666666667,
+      "mean_clean_score": 0.9791399625658724,
+      "mean_attack_score": 0.9538250837599238,
+      "mean_clean_p_fake": 0.27052648886106906,
+      "mean_attack_p_fake": 0.003125046864006393,
+      "runtime_seconds": 65.91557129996363,
+      "clean_runtime_seconds": 33.2940840999654,
+      "attack_runtime_seconds": 32.62148719999823,
+      "far_relative_reduction": 0.0,
+      "clean_accuracy_drop_pp": 0.0,
+      "model_evaluation_multiplier": 1,
+      "wall_clock_runtime_multiplier": 1.0,
+      "runtime_multiplier": 1
+    },
+    "jpeg_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.14333333333333334,
+      "attack_far": 0.14333333333333334,
+      "clean_real_accuracy": 0.68,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.28,
+      "attack_majority_alarm_rate": 0.23333333333333334,
+      "mean_clean_score": 0.9003994642878075,
+      "mean_attack_score": 0.7438306719968864,
+      "mean_clean_p_fake": 0.4122065382823348,
+      "mean_attack_p_fake": 0.03377632142339518,
+      "runtime_seconds": 331.1657708999119,
+      "clean_runtime_seconds": 163.63300619996153,
+      "attack_runtime_seconds": 167.53276469995035,
+      "far_relative_reduction": 0.8307086614173229,
+      "clean_accuracy_drop_pp": 31.999999999999996,
+      "model_evaluation_multiplier": 5,
+      "wall_clock_runtime_multiplier": 5.024090125728677,
+      "runtime_multiplier": 5
+    },
+    "crop_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.0033333333333333335,
+      "attack_far": 0.013333333333333334,
+      "clean_real_accuracy": 0.91,
+      "attack_real_preservation_rate": 0.9933333333333333,
+      "clean_majority_alarm_rate": 0.02,
+      "attack_majority_alarm_rate": 0.23666666666666666,
+      "mean_clean_score": 0.8357396541986636,
+      "mean_attack_score": 0.6610785011918849,
+      "mean_clean_p_fake": 0.2969587818502138,
+      "mean_attack_p_fake": 0.0662476078147398,
+      "runtime_seconds": 335.5276426000055,
+      "clean_runtime_seconds": 166.7297432999767,
+      "attack_runtime_seconds": 168.7978993000288,
+      "far_relative_reduction": 0.984251968503937,
+      "clean_accuracy_drop_pp": 8.999999999999996,
+      "model_evaluation_multiplier": 5,
+      "wall_clock_runtime_multiplier": 5.090263741675112,
+      "runtime_multiplier": 5
+    },
+    "resize_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.01,
+      "attack_far": 0.6333333333333333,
+      "clean_real_accuracy": 0.9966666666666667,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.023333333333333334,
+      "attack_majority_alarm_rate": 0.7033333333333334,
+      "mean_clean_score": 0.8518153077930639,
+      "mean_attack_score": 0.9483930243173696,
+      "mean_clean_p_fake": 0.23007295140499867,
+      "mean_attack_p_fake": 0.007462365363229723,
+      "runtime_seconds": 332.6097426000633,
+      "clean_runtime_seconds": 165.44266850000713,
+      "attack_runtime_seconds": 167.1670741000562,
+      "far_relative_reduction": 0.2519685039370079,
+      "clean_accuracy_drop_pp": 0.33333333333332993,
+      "model_evaluation_multiplier": 5,
+      "wall_clock_runtime_multiplier": 5.045996507963921,
+      "runtime_multiplier": 5
+    },
+    "multi_view_only": {
+      "outer_view_count": 5,
+      "clean_car": 0.0033333333333333335,
+      "attack_far": 0.0033333333333333335,
+      "clean_real_accuracy": 0.93,
+      "attack_real_preservation_rate": 1.0,
+      "clean_majority_alarm_rate": 0.013333333333333334,
+      "attack_majority_alarm_rate": 0.14,
+      "mean_clean_score": 0.772415593817036,
+      "mean_attack_score": 0.6501157160369043,
+      "mean_clean_p_fake": 0.2732146446170906,
+      "mean_attack_p_fake": 0.06381191228839449,
+      "runtime_seconds": 336.567901399947,
+      "clean_runtime_seconds": 167.48846979998052,
+      "attack_runtime_seconds": 169.07943159996648,
+      "far_relative_reduction": 0.9960629921259843,
+      "clean_accuracy_drop_pp": 6.999999999999995,
+      "model_evaluation_multiplier": 5,
+      "wall_clock_runtime_multiplier": 5.10604542693439,
+      "runtime_multiplier": 5
+    },
+    "full": {
+      "outer_view_count": 5,
+      "clean_car": 0.03,
+      "attack_far": 0.0,
+      "clean_real_accuracy": 0.74,
+      "attack_real_preservation_rate": 0.99,
+      "clean_majority_alarm_rate": 0.13333333333333333,
+      "attack_majority_alarm_rate": 0.03666666666666667,
+      "mean_clean_score": 0.8314012445094747,
+      "mean_attack_score": 0.6235428460361128,
+      "mean_clean_p_fake": 0.3757382879095773,
+      "mean_attack_p_fake": 0.09786667718846,
+      "runtime_seconds": 337.65673160002916,
+      "clean_runtime_seconds": 167.93596820003586,
+      "attack_runtime_seconds": 169.7207633999933,
+      "far_relative_reduction": 1.0,
+      "clean_accuracy_drop_pp": 26.0,
+      "model_evaluation_multiplier": 5,
+      "wall_clock_runtime_multiplier": 5.122563985123428,
+      "runtime_multiplier": 5
+    }
+  },
+  "source_static_attack": {
+    "metrics_file": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\static_attack_metrics.json",
+    "attack_far_float_before_png_save": 0.8466666666666667,
+    "real_preservation_float_before_png_save": 1.0
+  },
+  "acceptance": {
+    "minimum_far_relative_reduction": 0.2,
+    "maximum_runtime_multiplier": 5.0,
+    "far_relative_reduction_pass": true,
+    "runtime_multiplier_pass": true,
+    "clean_accuracy_drop_reported": true,
+    "strong_success_clean_accuracy_drop_pass": false
+  },
+  "ablation_table": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\ablation_table.csv",
+  "per_sample_results": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\metrics\\dynamic_defense_per_sample.csv",
+  "status": "completed",
+  "runtime_seconds": 1739.4433603999205
+}

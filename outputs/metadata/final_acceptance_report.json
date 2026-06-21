@@ -1,0 +1,739 @@
+{
+  "status": "completed",
+  "timestamp": "2026-06-15T05:01:43.907131+00:00",
+  "random_seed": 42,
+  "overall_decision": "minimum_success_pass_strong_success_not_fully_met",
+  "git": {
+    "commit": "681a1ee33e293a5e09730bbb230a4e4ddacdbf16",
+    "branch": "main",
+    "dirty": true,
+    "status_short": [
+      "M docs/protocol.md",
+      " D docs/protocol_v2_completed.md",
+      "?? .gitignore",
+      "?? README.md",
+      "?? configs/",
+      "?? docs/README.md",
+      "?? docs/protocol_v2_changelog.md",
+      "?? docs/protocol_v3_changelog.md",
+      "?? docs/task_execution_plan.md",
+      "?? environment.yml",
+      "?? outputs/",
+      "?? ref/",
+      "?? reports/",
+      "?? requirements-project.txt",
+      "?? scripts/",
+      "?? src/",
+      "?? weights/"
+    ]
+  },
+  "environment": {
+    "timestamp_utc": "2026-06-14T16:33:20.813715+00:00",
+    "python": {
+      "version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "C:\\Users\\User\\miniconda3\\envs\\defense-leakage\\python.exe",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "expected_major_minor": "3.12",
+      "matches": true
+    },
+    "gend_reference": {
+      "root": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\ref\\GenD",
+      "commit": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+      "import": {
+        "available": true,
+        "source": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\ref\\GenD\\src\\hf\\modeling_gend.py"
+      }
+    },
+    "dependencies": {
+      "torch": {
+        "available": true,
+        "version": "2.8.0+cu126"
+      },
+      "torchvision": {
+        "available": true,
+        "version": "0.23.0+cu126"
+      },
+      "transformers": {
+        "available": true,
+        "version": "4.56.2"
+      },
+      "opencv": {
+        "available": true,
+        "version": "4.12.0"
+      },
+      "onnxruntime": {
+        "available": true,
+        "version": "1.21.0"
+      },
+      "pandas": {
+        "available": true,
+        "version": "2.3.3"
+      },
+      "pyyaml": {
+        "available": true,
+        "version": "6.0.3"
+      },
+      "scikit_learn": {
+        "available": true,
+        "version": "1.6.1"
+      },
+      "pillow": {
+        "available": true,
+        "version": "11.3.0"
+      },
+      "scikit_image": {
+        "available": true,
+        "version": "0.25.2"
+      },
+      "lpips": {
+        "available": true,
+        "version": "unknown"
+      },
+      "umap": {
+        "available": true,
+        "version": "0.5.12"
+      }
+    },
+    "version_checks": {
+      "torch": {
+        "expected": "2.8.0",
+        "actual": "2.8.0+cu126",
+        "matches": true
+      },
+      "torchvision": {
+        "expected": "0.23.0",
+        "actual": "0.23.0+cu126",
+        "matches": true
+      },
+      "transformers": {
+        "expected": "4.56.2",
+        "actual": "4.56.2",
+        "matches": true
+      }
+    },
+    "torch": {
+      "cuda_available": true,
+      "torch_cuda_version": "12.6",
+      "cudnn_version": 91002,
+      "device_count": 1,
+      "devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 2080 Ti",
+          "capability": [
+            7,
+            5
+          ],
+          "total_memory_bytes": 11810832384
+        }
+      ]
+    },
+    "model_smoke_test": {
+      "status": "pass",
+      "model_id": "yermandy/GenD_CLIP_L_14",
+      "image": "C:\\Users\\User\\Desktop\\BK\\datasets\\FFpp\\FFpp_Faces\\manipulated_sequences\\Deepfakes\\c23\\videos\\000_003\\frame_000001.jpg",
+      "device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "feature_shape": [
+        1,
+        1024
+      ],
+      "logits_shape": [
+        1,
+        2
+      ],
+      "logits": [
+        [
+          -1.6789097785949707,
+          1.6803922653198242
+        ]
+      ],
+      "probabilities": [
+        [
+          0.033591873943805695,
+          0.9664081335067749
+        ]
+      ],
+      "normalized_embedding_norm": [
+        1.0
+      ]
+    },
+    "offline_mode": true,
+    "status": "pass"
+  },
+  "dataset": {
+    "dataset_root": "C:/Users/User/Desktop/BK/datasets",
+    "dataset_root_exists": true,
+    "available_datasets": [
+      "FaceForensics++",
+      "Celeb-DF-v2"
+    ],
+    "ffpp_exists": true,
+    "celebdf_v2_exists": true,
+    "mode": "main",
+    "frames_per_video": 16,
+    "number_of_videos": 2352,
+    "number_of_frames": 37632,
+    "number_of_face_crops": 37632,
+    "video_formats": [
+      ".avi",
+      ".mkv",
+      ".mov",
+      ".mp4",
+      ".webm"
+    ],
+    "image_formats": [
+      ".bmp",
+      ".jpeg",
+      ".jpg",
+      ".png",
+      ".webp"
+    ],
+    "has_existing_frames": true,
+    "has_existing_face_crops": true,
+    "failed_decode_count": 0,
+    "failed_decode_ratio": 0.0,
+    "missing_files": 0,
+    "source_group_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "ffpp_discovery": {
+      "original_video_ids": 1000,
+      "manipulated_video_ids": 1000,
+      "source_components": 500,
+      "source_component_sizes": {
+        "2": 500
+      },
+      "available_records": 5000
+    },
+    "ffpp_processing": {
+      "selected_image_count": 31936,
+      "missing_face_path_count": 0,
+      "failed_decode_count": 0,
+      "missing_video_count": 0,
+      "videos_with_fewer_than_requested_frames": 0
+    },
+    "celebdf_processing": {
+      "official_test_video_count": 356,
+      "selected_face_count": 5696,
+      "failed_video_decode_count": 0,
+      "failed_face_detection_count": 3,
+      "failed_write_count": 0
+    },
+    "splits": {
+      "train": {
+        "sample_count": 22368,
+        "video_count": 1398,
+        "class_sample_count": {
+          "fake": 11184,
+          "real": 11184
+        },
+        "missing_face_path_count": 0,
+        "missing_face_path_ratio": 0.0
+      },
+      "val": {
+        "sample_count": 3200,
+        "video_count": 200,
+        "class_sample_count": {
+          "fake": 1600,
+          "real": 1600
+        },
+        "missing_face_path_count": 0,
+        "missing_face_path_ratio": 0.0
+      },
+      "test": {
+        "sample_count": 6368,
+        "video_count": 398,
+        "class_sample_count": {
+          "fake": 3184,
+          "real": 3184
+        },
+        "missing_face_path_count": 0,
+        "missing_face_path_ratio": 0.0
+      },
+      "cross_dataset_test": {
+        "sample_count": 4544,
+        "video_count": 284,
+        "class_sample_count": {
+          "fake": 2272,
+          "real": 2272
+        },
+        "missing_face_path_count": 0,
+        "missing_face_path_ratio": 0.0
+      },
+      "cross_dataset_monitor_ood": {
+        "sample_count": 1152,
+        "video_count": 72,
+        "class_sample_count": {
+          "fake": 576,
+          "real": 576
+        },
+        "missing_face_path_count": 0,
+        "missing_face_path_ratio": 0.0
+      }
+    },
+    "config_hash": "b1a4a337a67ea8ecba653c7337547c6562293114fed643ab4afc8a050bdb3b2c",
+    "random_seed": 42
+  },
+  "contracts": {
+    "metrics": {
+      "pass": true,
+      "files": {
+        "detector": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "cross_dataset": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "features": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "monitor": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "static_attack": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "dynamic_defense": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "eot_attack": {
+          "pass": true,
+          "missing_fields": []
+        },
+        "quality": {
+          "pass": true,
+          "missing_fields": []
+        }
+      }
+    },
+    "features": {
+      "pass": true,
+      "file_count": 5,
+      "files": [
+        {
+          "path": "outputs/features/cross_dataset_monitor_features.pt",
+          "pass": true,
+          "shape": [
+            4544,
+            10
+          ],
+          "missing_fields": []
+        },
+        {
+          "path": "outputs/features/cross_dataset_ood_monitor_features.pt",
+          "pass": true,
+          "shape": [
+            1152,
+            10
+          ],
+          "missing_fields": []
+        },
+        {
+          "path": "outputs/features/test_monitor_features.pt",
+          "pass": true,
+          "shape": [
+            6368,
+            10
+          ],
+          "missing_fields": []
+        },
+        {
+          "path": "outputs/features/train_monitor_features.pt",
+          "pass": true,
+          "shape": [
+            22368,
+            10
+          ],
+          "missing_fields": []
+        },
+        {
+          "path": "outputs/features/val_monitor_features.pt",
+          "pass": true,
+          "shape": [
+            3200,
+            10
+          ],
+          "missing_fields": []
+        }
+      ]
+    },
+    "csv": {
+      "pass": true,
+      "files": [
+        {
+          "path": "outputs/splits/cross_dataset_monitor_ood.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/splits/cross_dataset_test.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/splits/test.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/splits/train.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/splits/val.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/metrics/dynamic_defense_per_sample.csv",
+          "pass": true,
+          "identifier_fields": [
+            "sample_id"
+          ]
+        },
+        {
+          "path": "outputs/metrics/monitor_comparison_table.csv",
+          "pass": true,
+          "identifier_fields": [
+            "setting"
+          ]
+        },
+        {
+          "path": "outputs/metrics/quality_filtered_table.csv",
+          "pass": true,
+          "identifier_fields": [
+            "setting"
+          ]
+        }
+      ]
+    }
+  },
+  "config_traceability": {
+    "pass": true,
+    "stages": {
+      "detector": {
+        "path": "configs/detector_gend.yaml",
+        "recorded_hash": "e22ee7478f6b7dd0abc6922906f928d9f62b412b11e132ba8df3b757268fa522",
+        "current_hash": "e22ee7478f6b7dd0abc6922906f928d9f62b412b11e132ba8df3b757268fa522",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "monitor": {
+        "path": "configs/monitor.yaml",
+        "recorded_hash": "b09d059379591d913381bc46b83c821d3ad602da469ee2add880abd34232b227",
+        "current_hash": "b09d059379591d913381bc46b83c821d3ad602da469ee2add880abd34232b227",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "static_attack": {
+        "path": "configs/archive/attack_static_phase7.yaml",
+        "recorded_hash": "af4f6bbfcba59a7559b776b64be98d0b2d2a3c1db4da6bc45a41ad50cb807795",
+        "current_hash": "af4f6bbfcba59a7559b776b64be98d0b2d2a3c1db4da6bc45a41ad50cb807795",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "dynamic_defense": {
+        "path": "configs/defense.yaml",
+        "recorded_hash": "928addd71ec36e551ece59e5279ca5f54e3b2120e55f551ab41be4af3d7565ce",
+        "current_hash": "928addd71ec36e551ece59e5279ca5f54e3b2120e55f551ab41be4af3d7565ce",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "eot_attack": {
+        "path": "configs/attack.yaml",
+        "recorded_hash": "0ede73d635985285b5d64bc64ae6c29b513106ca1cd5a16fcd58488ab648574d",
+        "current_hash": "0ede73d635985285b5d64bc64ae6c29b513106ca1cd5a16fcd58488ab648574d",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "quality": {
+        "path": "configs/quality_filter.yaml",
+        "recorded_hash": "841c3d84a9f0f140157b91db8407f64f3bdaa90548f184db664102c5c2a23f5a",
+        "current_hash": "841c3d84a9f0f140157b91db8407f64f3bdaa90548f184db664102c5c2a23f5a",
+        "match": true,
+        "verification": "exact_canonical_hash"
+      },
+      "features": {
+        "path": "configs/monitor.yaml",
+        "recorded_hash": "9e45a70ef1778a9e7153622fd44f41cf85c8b7d57a995c79f7dc8d9759715489",
+        "current_hash": "b09d059379591d913381bc46b83c821d3ad602da469ee2add880abd34232b227",
+        "match": true,
+        "verification": "effective_extraction_fields",
+        "note": "The full config hash predates later monitor-training-only fields; the saved feature order and multi-view setting match the current config."
+      }
+    }
+  },
+  "per_step_acceptance": {
+    "step_1_dataset": {
+      "pass": true,
+      "evidence": "dataset_audit.json and split manifests"
+    },
+    "step_2_detector": {
+      "pass": true,
+      "detector_test_auc": 0.9673363874965278
+    },
+    "step_3_features": {
+      "pass": true,
+      "test_feature_shape": [
+        6368,
+        10
+      ]
+    },
+    "step_4_monitor": {
+      "pass": true,
+      "monitor_auc": 0.9851215711786521,
+      "validation_clean_real_car": 0.05
+    },
+    "step_5_static_attack": {
+      "pass": true,
+      "attack_far": 0.8466666666666667,
+      "attack_far_increase_pp": 84.66666666666667,
+      "real_preservation": 1.0
+    },
+    "step_6_dynamic_defense": {
+      "pass": true,
+      "far_relative_reduction": 1.0,
+      "runtime_multiplier": 5.0,
+      "clean_accuracy_drop_pp": 26.0
+    },
+    "step_7_eot": {
+      "pass": true,
+      "eot_attack_far": 0.6,
+      "defense_far": 0.01,
+      "far_relative_reduction": 0.9833333333333333,
+      "real_preservation": 0.9966666666666667
+    },
+    "step_8_quality": {
+      "pass": true,
+      "threshold_source": "validation_clean_real"
+    },
+    "step_9_figures": {
+      "pass": true,
+      "figure_count": 8
+    }
+  },
+  "minimum_success": {
+    "all_per_step_checks_pass": true,
+    "monitor_auc_at_least_0_70": true,
+    "static_attack_increase_at_least_20pp": true,
+    "static_real_preservation_at_least_80pct": true,
+    "defense_far_reduction_at_least_20pct": true,
+    "eot_evaluation_completed": true,
+    "pass": true
+  },
+  "strong_success": {
+    "monitor_auc_uplift_over_msp_at_least_0_10": false,
+    "static_attack_increase_at_least_40pp": true,
+    "defense_far_reduction_at_least_40pct": true,
+    "eot_defense_reduction_at_least_10pct": true,
+    "clean_accuracy_drop_at_most_3pp": false,
+    "quality_filtered_far_retains_at_least_80pct": true,
+    "primary_quality_removed_ratio_at_most_20pct": true,
+    "passed_count": 5,
+    "total_count": 7,
+    "pass": false
+  },
+  "mvp_completion": {
+    "pass": true,
+    "items": {
+      "dataset_splits": true,
+      "detector_outputs": true,
+      "monitor_features": true,
+      "logistic_regression_monitor": true,
+      "mlp_fusion_monitor": true,
+      "monitor_comparison": true,
+      "static_attack_outputs": true,
+      "dynamic_defense": true,
+      "eot_attack": true,
+      "quality_filtered_table": true,
+      "result_tables": true,
+      "at_least_five_figures": true,
+      "experiment_log": true
+    }
+  },
+  "key_results": {
+    "detector_test_auc": 0.9673363874965278,
+    "monitor_auc": 0.9851215711786521,
+    "static_attack_far": 0.8466666666666667,
+    "static_real_preservation": 1.0,
+    "dynamic_defense_far": 0.0,
+    "dynamic_defense_reduction": 1.0,
+    "eot_attack_far": 0.6,
+    "eot_defense_far": 0.01,
+    "quality_filtered_static_far": 0.8521400778210116
+  },
+  "artifact_hashes": {
+    "configs": {
+      "configs/dataset.yaml": {
+        "exists": true,
+        "bytes": 1098,
+        "sha256": "f5c9758dbd00867e97606d2c94346f337493a947f5fafd2b4da12d89a0c37b1d"
+      },
+      "configs/detector_gend.yaml": {
+        "exists": true,
+        "bytes": 1155,
+        "sha256": "64edba91c495749823d0827f6641c8ed7d8274e55849162babfa8548aa71e0eb"
+      },
+      "configs/monitor.yaml": {
+        "exists": true,
+        "bytes": 2311,
+        "sha256": "82c711c525b864b34678941fdb5ef080d7193054ad1d9ef90f79a80e05c3d273"
+      },
+      "configs/archive/attack_static_phase7.yaml": {
+        "exists": true,
+        "bytes": 1234,
+        "sha256": "b4c58c5cc342c3081128a338a16dd2ea89f5768d0b0bad438ff862169bab3915"
+      },
+      "configs/attack.yaml": {
+        "exists": true,
+        "bytes": 1340,
+        "sha256": "d16a872039d334ee5b751ee3824c3b8bedd88081e6cc1a5c542be19be220f2f0"
+      },
+      "configs/defense.yaml": {
+        "exists": true,
+        "bytes": 1293,
+        "sha256": "7c15fbf1dac14243b97e8f29540072bce6df9c81d025a3f07742c915b19886a8"
+      },
+      "configs/quality_filter.yaml": {
+        "exists": true,
+        "bytes": 1301,
+        "sha256": "a101b74ab266b8a7302f96fcbf5bce4ef735b870ca6c3cdfd1b7f3b8f18085f6"
+      }
+    },
+    "splits": {
+      "outputs/splits/cross_dataset_monitor_ood.csv": {
+        "exists": true,
+        "bytes": 461835,
+        "sha256": "f048326e06e3a2c5cc74a827caf7f71ee82572d9fc394412205e41bf2709b0b1"
+      },
+      "outputs/splits/cross_dataset_test.csv": {
+        "exists": true,
+        "bytes": 1794551,
+        "sha256": "30b7c46bc8c73af70dad040ea226991e7c4eac370dfc99f8d44ccdf5e39af918"
+      },
+      "outputs/splits/test.csv": {
+        "exists": true,
+        "bytes": 2704550,
+        "sha256": "a7463f6f5a87ad3d244eb42b07e71ba59316a7c6079ba25f6d05223ce75cc052"
+      },
+      "outputs/splits/train.csv": {
+        "exists": true,
+        "bytes": 9522921,
+        "sha256": "e689fe848577cc1779e3e226fd058c9a6734d96e5b8b6c6f06e61dcb34a28c20"
+      },
+      "outputs/splits/val.csv": {
+        "exists": true,
+        "bytes": 1356127,
+        "sha256": "6ca3b7cd56c1d4c3c0530bc40502ba8e56184b61788e98b7ec68222d0bcf5aea"
+      }
+    },
+    "checkpoints": {
+      "outputs/checkpoints/monitor_logreg.pkl": {
+        "exists": true,
+        "bytes": 1584,
+        "sha256": "bf06da0d1867cb2ac634c1c560d54dc586c284c4e3a29d8042af5346ff5fa9ed"
+      },
+      "outputs/checkpoints/monitor_mlp.pt": {
+        "exists": true,
+        "bytes": 10053,
+        "sha256": "7875596a2d65d5a50b5edc38616e3b75b50dff3eade9e4d912989f3209f0b42f"
+      }
+    },
+    "formal_metrics": {
+      "outputs/metrics/detector_metrics.json": {
+        "exists": true,
+        "bytes": 4243,
+        "sha256": "50150395a176b1b4c1cca4ddf906f4fd273fe28d63728aa6548c3032679912c6"
+      },
+      "outputs/metrics/cross_dataset_metrics.json": {
+        "exists": true,
+        "bytes": 2324,
+        "sha256": "4f95b80d9b5081365b5178ac74cba42b3574f5ae79c57add976237df9a0b7702"
+      },
+      "outputs/metrics/feature_extraction_metrics.json": {
+        "exists": true,
+        "bytes": 4640,
+        "sha256": "dcdcb0a5f8cffbbba7c208c491f0287267d19c0807e5b7b0d9388cfda2348141"
+      },
+      "outputs/metrics/monitor_metrics.json": {
+        "exists": true,
+        "bytes": 10353,
+        "sha256": "eeda4617f5d0759dabf38973f9d771ff222646bdbc1158b7f1ce9e0d5d08ad47"
+      },
+      "outputs/metrics/static_attack_metrics.json": {
+        "exists": true,
+        "bytes": 1986,
+        "sha256": "a24dd175e437de1c2b4540231a234f978821d1b0ef1c3e0f9d33bb24a985686a"
+      },
+      "outputs/metrics/dynamic_defense_metrics.json": {
+        "exists": true,
+        "bytes": 7483,
+        "sha256": "0f793a6ddcff7e836b04d95d99dd558164d286340ca65f2660a90154a884d9f5"
+      },
+      "outputs/metrics/eot_attack_metrics.json": {
+        "exists": true,
+        "bytes": 2877,
+        "sha256": "e0d4e5589ea213cf31430551af1f4b667438d1ac5c04cd7feaff856a0d96eb3c"
+      },
+      "outputs/metrics/quality_filtered_metrics.json": {
+        "exists": true,
+        "bytes": 11257,
+        "sha256": "b35e180401d7373fcc0f7f6ce081e52c14be61a59023351351e560131f82249a"
+      }
+    },
+    "environment": {
+      "outputs/metadata/environment_report.json": {
+        "exists": true,
+        "bytes": 3266,
+        "sha256": "231bab05af350f002e77567f6cacdcecff94eedaf6b124341d90b3abe2feeac4"
+      }
+    },
+    "specification": {
+      "docs/protocol.md": {
+        "exists": true,
+        "bytes": 36056,
+        "sha256": "5375d3810909d711b5f0475f63c54cbfebf8e126080a3f5be837ac724ffa0bd2"
+      },
+      "docs/task_execution_plan.md": {
+        "exists": true,
+        "bytes": 25959,
+        "sha256": "e12847f5b42071cab2e347732648d1c496f55cc46ebe53cf529e6e7d506aafad"
+      }
+    }
+  },
+  "limitations": [
+    "The full dynamic defense caused a 26 percentage-point clean accuracy drop.",
+    "M3 monitor AUC uplift over MSP was below the 0.10 strong target.",
+    "JPEG was excluded from EOT gradients and the optional JPEG BPDA extension was not run.",
+    "EOT optimized a differentiable transform subset; final evaluation used the full defense.",
+    "Face-detection confidence was unavailable in prepared manifests, so no confidence threshold was fitted.",
+    "The feature artifact hash predates later training-only monitor config additions; effective extraction fields were verified.",
+    "The working tree is dirty, so artifact hashes in this report are the authoritative run snapshot."
+  ],
+  "runtime_seconds": 0.18963380000786856
+}

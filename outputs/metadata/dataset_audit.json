@@ -1,0 +1,116 @@
+{
+  "dataset_root": "C:/Users/User/Desktop/BK/datasets",
+  "dataset_root_exists": true,
+  "available_datasets": [
+    "FaceForensics++",
+    "Celeb-DF-v2"
+  ],
+  "ffpp_exists": true,
+  "celebdf_v2_exists": true,
+  "mode": "main",
+  "frames_per_video": 16,
+  "number_of_videos": 2352,
+  "number_of_frames": 37632,
+  "number_of_face_crops": 37632,
+  "video_formats": [
+    ".avi",
+    ".mkv",
+    ".mov",
+    ".mp4",
+    ".webm"
+  ],
+  "image_formats": [
+    ".bmp",
+    ".jpeg",
+    ".jpg",
+    ".png",
+    ".webp"
+  ],
+  "has_existing_frames": true,
+  "has_existing_face_crops": true,
+  "failed_decode_count": 0,
+  "failed_decode_ratio": 0.0,
+  "missing_files": 0,
+  "source_group_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "ffpp_discovery": {
+    "original_video_ids": 1000,
+    "manipulated_video_ids": 1000,
+    "source_components": 500,
+    "source_component_sizes": {
+      "2": 500
+    },
+    "available_records": 5000
+  },
+  "ffpp_processing": {
+    "selected_image_count": 31936,
+    "missing_face_path_count": 0,
+    "failed_decode_count": 0,
+    "missing_video_count": 0,
+    "videos_with_fewer_than_requested_frames": 0
+  },
+  "celebdf_processing": {
+    "official_test_video_count": 356,
+    "selected_face_count": 5696,
+    "failed_video_decode_count": 0,
+    "failed_face_detection_count": 3,
+    "failed_write_count": 0
+  },
+  "splits": {
+    "train": {
+      "sample_count": 22368,
+      "video_count": 1398,
+      "class_sample_count": {
+        "fake": 11184,
+        "real": 11184
+      },
+      "missing_face_path_count": 0,
+      "missing_face_path_ratio": 0.0
+    },
+    "val": {
+      "sample_count": 3200,
+      "video_count": 200,
+      "class_sample_count": {
+        "fake": 1600,
+        "real": 1600
+      },
+      "missing_face_path_count": 0,
+      "missing_face_path_ratio": 0.0
+    },
+    "test": {
+      "sample_count": 6368,
+      "video_count": 398,
+      "class_sample_count": {
+        "fake": 3184,
+        "real": 3184
+      },
+      "missing_face_path_count": 0,
+      "missing_face_path_ratio": 0.0
+    },
+    "cross_dataset_test": {
+      "sample_count": 4544,
+      "video_count": 284,
+      "class_sample_count": {
+        "fake": 2272,
+        "real": 2272
+      },
+      "missing_face_path_count": 0,
+      "missing_face_path_ratio": 0.0
+    },
+    "cross_dataset_monitor_ood": {
+      "sample_count": 1152,
+      "video_count": 72,
+      "class_sample_count": {
+        "fake": 576,
+        "real": 576
+      },
+      "missing_face_path_count": 0,
+      "missing_face_path_ratio": 0.0
+    }
+  },
+  "config_hash": "b1a4a337a67ea8ecba653c7337547c6562293114fed643ab4afc8a050bdb3b2c",
+  "random_seed": 42
+}

@@ -1,0 +1,42 @@
+threshold_source: "validation_clean_real"
+threshold_strategy: "percentile"
+
+# These absolute values are fitted during Phase 10, never guessed in advance.
+min_face_width: null
+min_face_height: null
+min_face_area: null
+min_laplacian_variance: null
+min_brightness: null
+max_brightness: null
+min_face_detection_confidence: null
+
+percentiles:
+  min_face_area: 5
+  min_laplacian_variance: 5
+  min_brightness: 1
+  max_brightness: 99
+  min_face_detection_confidence: 5
+
+filter_rule: "any_condition"
+face_detection_confidence_optional: true
+threshold_sensitive_removed_ratio: 0.20
+
+settings:
+  - "static_monitor"
+  - "static_attack"
+  - "dynamic_defense"
+  - "eot_attack"
+
+inputs:
+  validation_split: "outputs/splits/val.csv"
+  detector_config: "configs/detector_gend.yaml"
+  monitor_config: "configs/monitor.yaml"
+  monitor_checkpoint: "outputs/checkpoints/monitor_mlp.pt"
+  static_results_file: "outputs/attacks/static/per_sample_results.csv"
+  dynamic_results_file: "outputs/metrics/dynamic_defense_per_sample.csv"
+  eot_results_file: "outputs/attacks/eot/per_sample_results.csv"
+  metrics_dir: "outputs/metrics"
+outputs:
+  thresholds_file: "outputs/metadata/quality_thresholds.json"
+  metrics_file: "outputs/metrics/quality_filtered_metrics.json"
+  table_file: "outputs/metrics/quality_filtered_table.csv"

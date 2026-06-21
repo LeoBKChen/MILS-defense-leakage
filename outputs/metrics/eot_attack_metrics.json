@@ -1,0 +1,94 @@
+{
+  "config_hash": "0ede73d635985285b5d64bc64ae6c29b513106ca1cd5a16fcd58488ab648574d",
+  "script_name": "scripts/07_attack_eot.py",
+  "run_id": "eot-20260615T043727Z-6d1f80f9",
+  "timestamp": "2026-06-15T04:37:27.831371+00:00",
+  "random_seed": 42,
+  "sample_count": 300,
+  "chunk": {
+    "start_index": 275,
+    "current_sample_count": 25,
+    "append_mode": true
+  },
+  "thresholds": {
+    "tau_f": 0.5,
+    "tau_s": 0.9999070387213228
+  },
+  "attack": {
+    "type": "eot_pgd",
+    "target_monitor": "M3_MLPFusion",
+    "epsilon": 0.01568627450980392,
+    "steps": 20,
+    "step_size": 0.001568627450980392,
+    "random_start": true,
+    "eot_samples_per_step": 3,
+    "lambda_real_preserve": 1.0,
+    "lambda_l2": 0.0
+  },
+  "eot_distribution": {
+    "sampling_seed": 42,
+    "differentiable_transforms": [
+      "random_crop",
+      "resize",
+      "mild_blur",
+      "differentiable_color_jitter"
+    ],
+    "resize_scale": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "crop_ratio": [
+      0.9,
+      0.95,
+      1.0
+    ],
+    "blur_sigma": [
+      0.0,
+      0.3
+    ],
+    "color_jitter_brightness": [
+      0.95,
+      1.0,
+      1.05
+    ],
+    "jpeg_in_main_objective": false,
+    "jpeg_bpda_extension_executed": false
+  },
+  "defense_evaluation": {
+    "setting": "full",
+    "K_views": 5,
+    "includes_jpeg": true,
+    "aggregation": "S_dyn = mean_k S(T_k(x))",
+    "preprocessing": "official GenD CLIPProcessor"
+  },
+  "metrics": {
+    "attempted_samples": 300,
+    "eot_attack_far": 0.6,
+    "defense_far_under_eot": 0.01,
+    "far_relative_reduction_under_eot": 0.9833333333333333,
+    "real_preservation_rate_under_eot": 0.9966666666666667,
+    "defense_real_preservation_rate_under_eot": 0.96,
+    "static_attack_far_same_samples": 0.8466666666666667,
+    "mean_monitor_score_before": 0.9791398865666128,
+    "mean_eot_attack_score": 0.9157430374462113,
+    "mean_defense_score": 0.7355810042771007,
+    "mean_p_fake_before": 0.27052684270155924,
+    "mean_p_fake_after": 0.027711501876280333,
+    "mean_defense_p_fake": 0.17247530708260214,
+    "max_linf": 0.01568630337715149,
+    "constraint_violation_count": 0,
+    "pixel_range_violation_count": 0,
+    "mean_psnr": 40.57784670769574,
+    "mean_ssim": 0.9584125639994939,
+    "static_attack_far_full_reference": 0.8466666666666667,
+    "attack_runtime_multiplier_vs_static": 2.5816760061318242
+  },
+  "attack_runtime_seconds": 4151.409531999991,
+  "evaluation_runtime_seconds": 194.67668059989228,
+  "per_sample_results": "C:\\Users\\User\\Desktop\\BK\\114_2_courses\\Multimedia Information Learning and Security\\final\\outputs\\attacks\\eot\\per_sample_results.csv",
+  "adaptive_evaluation_completed": true,
+  "adaptive_robustness_claim": "not_claimed",
+  "status": "completed",
+  "runtime_seconds": 0.0
+}
